@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistemas Estratégicos de Meal-Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --green-deep: #1a2e1a;
+    --green-mid: #2d5a27;
+    --green-bright: #4a8c3f;
+    --green-sage: #7fb069;
+    --green-light: #b5d99c;
+    --cream: #f5f0e8;
+    --cream-dark: #ede5d6;
+    --warm-white: #faf8f4;
+    --orange-accent: #e8612a;
+    --orange-light: #f59347;
+    --text-dark: #1a2010;
+    --text-mid: #3d5c35;
+    --text-light: #6b8c5e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─────────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    background: var(--green-deep);
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 80% 50%, rgba(74,140,63,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 10% 80%, rgba(232,97,42,0.08) 0%, transparent 60%);
+  }
+
+  .hero-texture {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234a8c3f' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='1.5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .hero-left {
+    padding: 80px 60px 80px 80px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(74,140,63,0.2);
+    border: 1px solid rgba(74,140,63,0.4);
+    color: var(--green-light);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-radius: 100px;
+    margin-bottom: 32px;
+    animation: fadeInUp 0.6s ease both;
+  }
+
+  .hero-badge::before { content: '🌿'; }
+
+  .hero-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(44px, 5vw, 72px);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--cream);
+    margin-bottom: 8px;
+    animation: fadeInUp 0.6s 0.1s ease both;
+  }
+
+  .hero-title span {
+    color: var(--green-sage);
+    font-style: italic;
+    font-weight: 300;
+    display: block;
+  }
+
+  .hero-subtitle {
+    font-size: 18px;
+    color: rgba(245,240,232,0.65);
+    line-height: 1.6;
+    margin: 24px 0 40px;
+    max-width: 480px;
+    animation: fadeInUp 0.6s 0.2s ease both;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 48px;
+    animation: fadeInUp 0.6s 0.3s ease both;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--orange-light);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: rgba(245,240,232,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    display: block;
+    margin-top: 4px;
+  }
+
+  .hero-cta {
+    animation: fadeInUp 0.6s 0.4s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--orange-accent);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    padding: 18px 36px;
+    border-radius: 6px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 8px 30px rgba(232,97,42,0.4);
+    letter-spacing: -0.01em;
+  }
+
+  .btn-primary:hover {
+    background: #d0541f;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(232,97,42,0.5);
+  }
+
+  .btn-primary svg { flex-shrink: 0; }
+
+  .hero-guarantee {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    color: rgba(245,240,232,0.45);
+    font-size: 13px;
+  }
+
+  .hero-guarantee::before { content: '🔒'; font-size: 14px; }
+
+  /* Hero right — book mockup */
+  .hero-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 80px 80px 20px;
+    position: relative;
+    z-index: 2;
+    animation: fadeInRight 0.8s 0.3s ease both;
+  }
+
+  .book-wrapper {
+    position: relative;
+    filter: drop-shadow(0 40px 80px rgba(0,0,0,0.5));
+  }
+
+  .book-card {
+    width: 320px;
+    aspect-ratio: 3/4;
+    background: linear-gradient(145deg, var(--green-mid), var(--green-deep));
+    border-radius: 4px 16px 16px 4px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(74,140,63,0.3);
+  }
+
+  .book-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 20px;
+    background: linear-gradient(90deg, rgba(0,0,0,0.4), rgba(0,0,0,0.1), transparent);
+    border-right: 1px solid rgba(0,0,0,0.3);
+  }
+
+  .book-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 70% 30%, rgba(74,140,63,0.3), transparent),
+      radial-gradient(ellipse 50% 40% at 20% 80%, rgba(232,97,42,0.1), transparent);
+  }
+
+  .book-inner {
+    position: absolute;
+    inset: 30px 24px 24px 36px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .book-emojis {
+    font-size: 28px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+  }
+
+  .book-title-small {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+
+  .book-title-small em {
+    color: var(--green-sage);
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  .book-subtitle-small {
+    font-size: 11px;
+    color: rgba(245,240,232,0.6);
+    line-height: 1.5;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: auto;
+  }
+
+  .book-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 20px;
+  }
+
+  .book-tag {
+    font-size: 10px;
+    padding: 4px 8px;
+    border-radius: 3px;
+    background: rgba(255,255,255,0.08);
+    color: rgba(245,240,232,0.7);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .book-shimmer {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.04) 50%, transparent 60%);
+    animation: shimmer 4s ease-in-out infinite;
+    z-index: 3;
+  }
+
+  @keyframes shimmer {
+    0%, 100% { transform: translateX(-100%); }
+    50% { transform: translateX(100%); }
+  }
+
+  .book-floating-badge {
+    position: absolute;
+    top: -16px;
+    right: -16px;
+    width: 80px;
+    height: 80px;
+    background: var(--orange-accent);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(232,97,42,0.5);
+    animation: pulse 2.5s ease-in-out infinite;
+    line-height: 1.3;
+    z-index: 10;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+
+  /* ─── TRUST BAR ─────────────────────────────────────────── */
+  .trust-bar {
+    background: var(--cream-dark);
+    padding: 20px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text-mid);
+    font-weight: 500;
+  }
+
+  .trust-icon {
+    font-size: 18px;
+  }
+
+  /* ─── PROBLEM ────────────────────────────────────────────── */
+  .section-problem {
+    background: var(--cream);
+    padding: 100px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--orange-accent);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(32px, 3.5vw, 52px);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--text-dark);
+    margin-bottom: 24px;
+  }
+
+  .section-title em {
+    color: var(--green-bright);
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  .section-body {
+    font-size: 17px;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+
+  .pain-list {
+    list-style: none;
+    margin-top: 32px;
+  }
+
+  .pain-list li {
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(26,46,26,0.08);
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    font-size: 16px;
+    color: var(--text-dark);
+    line-height: 1.5;
+  }
+
+  .pain-list li:last-child { border-bottom: none; }
+
+  .pain-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .solution-card {
+    background: var(--green-deep);
+    border-radius: 20px;
+    padding: 48px;
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .solution-card::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(74,140,63,0.3), transparent 70%);
+  }
+
+  .solution-card p {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.55;
+    color: var(--cream);
+    position: relative;
+    z-index: 1;
+    margin-bottom: 24px;
+  }
+
+  .solution-card p strong {
+    color: var(--green-light);
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  .solution-card .attribution {
+    font-size: 13px;
+    color: rgba(245,240,232,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ─── WHAT YOU GET ───────────────────────────────────────── */
+  .section-get {
+    background: var(--warm-white);
+    padding: 100px 80px;
+  }
+
+  .section-get-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .chapters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .chapter-card {
+    border: 1px solid rgba(26,46,26,0.1);
+    border-radius: 12px;
+    padding: 28px;
+    background: white;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .chapter-card:hover {
+    border-color: var(--green-bright);
+    box-shadow: 0 8px 32px rgba(26,46,26,0.08);
+    transform: translateY(-2px);
+  }
+
+  .chapter-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--green-bright), var(--green-sage));
+    transform: scaleX(0);
+    transition: transform 0.25s ease;
+    transform-origin: left;
+  }
+
+  .chapter-card:hover::before { transform: scaleX(1); }
+
+  .chapter-num {
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green-bright);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+  }
+
+  .chapter-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-dark);
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+
+  .chapter-desc {
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  .chapter-emoji {
+    font-size: 28px;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  /* ─── BONUSES ─────────────────────────────────────────────── */
+  .section-bonus {
+    background: linear-gradient(160deg, var(--green-deep), #0f1e0f);
+    padding: 100px 80px;
+    color: var(--cream);
+  }
+
+  .section-bonus-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .bonus-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  .bonus-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(74,140,63,0.2);
+    border-radius: 16px;
+    padding: 32px 28px;
+    transition: background 0.25s;
+  }
+
+  .bonus-card:hover {
+    background: rgba(74,140,63,0.08);
+    border-color: rgba(74,140,63,0.4);
+  }
+
+  .bonus-emoji {
+    font-size: 36px;
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .bonus-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+
+  .bonus-desc {
+    font-size: 13px;
+    color: rgba(245,240,232,0.55);
+    line-height: 1.6;
+  }
+
+  .section-bonus .section-tag { color: var(--green-sage); }
+  .section-bonus .section-title { color: var(--cream); }
+
+  /* ─── RECIPES PREVIEW ────────────────────────────────────── */
+  .section-recipes {
+    background: var(--cream);
+    padding: 100px 80px;
+  }
+
+  .section-recipes-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .recipes-scroll {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-top: 56px;
+  }
+
+  .recipe-pill {
+    background: white;
+    border-radius: 12px;
+    padding: 24px 20px;
+    text-align: center;
+    border: 1px solid rgba(26,46,26,0.08);
+    transition: all 0.2s;
+  }
+
+  .recipe-pill:hover {
+    background: var(--green-deep);
+    color: white;
+    border-color: var(--green-deep);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(26,46,26,0.2);
+  }
+
+  .recipe-pill:hover .recipe-name { color: var(--cream); }
+  .recipe-pill:hover .recipe-time { color: rgba(245,240,232,0.55); }
+
+  .recipe-emoji-big { font-size: 32px; display: block; margin-bottom: 12px; }
+
+  .recipe-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dark);
+    line-height: 1.4;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .recipe-time {
+    font-size: 12px;
+    color: var(--text-light);
+  }
+
+  /* ─── SOCIAL PROOF ────────────────────────────────────────── */
+  .section-proof {
+    background: var(--warm-white);
+    padding: 100px 80px;
+  }
+
+  .section-proof-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  .review-card {
+    background: white;
+    border-radius: 16px;
+    padding: 32px;
+    border: 1px solid rgba(26,46,26,0.06);
+    position: relative;
+  }
+
+  .review-card.featured {
+    background: var(--green-deep);
+    color: var(--cream);
+    grid-column: span 1;
+  }
+
+  .stars {
+    color: var(--orange-light);
+    font-size: 16px;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .review-text {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--text-dark);
+    margin-bottom: 24px;
+  }
+
+  .review-card.featured .review-text { color: var(--cream); }
+
+  .reviewer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .reviewer-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    background: var(--cream-dark);
+    flex-shrink: 0;
+  }
+
+  .review-card.featured .reviewer-avatar { background: rgba(255,255,255,0.1); }
+
+  .reviewer-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+    display: block;
+  }
+
+  .review-card.featured .reviewer-name { color: var(--cream); }
+
+  .reviewer-role {
+    font-size: 12px;
+    color: var(--text-light);
+    display: block;
+  }
+
+  .review-card.featured .reviewer-role { color: rgba(245,240,232,0.5); }
+
+  .result-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(74,140,63,0.1);
+    color: var(--green-bright);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(74,140,63,0.2);
+  }
+
+  .review-card.featured .result-badge {
+    background: rgba(255,255,255,0.1);
+    color: var(--green-light);
+    border-color: rgba(255,255,255,0.15);
+  }
+
+  /* ─── COMPARISON ─────────────────────────────────────────── */
+  .section-compare {
+    background: var(--cream);
+    padding: 100px 80px;
+  }
+
+  .section-compare-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 56px;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 32px rgba(26,46,26,0.07);
+    text-align: left;
+  }
+
+  .compare-table thead tr {
+    background: var(--green-deep);
+    color: var(--cream);
+  }
+
+  .compare-table th {
+    padding: 18px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+
+  .compare-table th:first-child { width: 40%; }
+
+  .compare-table td {
+    padding: 16px 24px;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(26,46,26,0.06);
+    color: var(--text-dark);
+  }
+
+  .compare-table tr:last-child td { border-bottom: none; }
+
+  .compare-table tr:nth-child(even) td { background: rgba(26,46,26,0.02); }
+
+  .compare-table .col-sem {
+    color: #c0392b;
+    font-size: 13px;
+  }
+
+  .compare-table .col-com {
+    color: var(--green-bright);
+    font-weight: 600;
+    font-size: 13px;
+  }
+
+  /* ─── CTA MIDDLE ─────────────────────────────────────────── */
+  .section-cta-mid {
+    background: linear-gradient(135deg, var(--orange-accent), #c0491a);
+    padding: 80px;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .section-cta-mid::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Ccircle cx='40' cy='40' r='1' fill='%23ffffff' fill-opacity='0.08'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .cta-mid-inner { position: relative; z-index: 1; }
+
+  .cta-mid-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .cta-mid-sub {
+    font-size: 18px;
+    opacity: 0.85;
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+  }
+
+  .btn-white {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    color: var(--orange-accent);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    padding: 18px 40px;
+    border-radius: 6px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  }
+
+  .btn-white:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+  }
+
+  /* ─── FOR WHO ─────────────────────────────────────────────── */
+  .section-who {
+    background: var(--warm-white);
+    padding: 100px 80px;
+  }
+
+  .section-who-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .who-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  .who-card {
+    padding: 36px 32px;
+    border-radius: 16px;
+    border: 1.5px solid rgba(26,46,26,0.1);
+    background: white;
+    transition: all 0.25s;
+  }
+
+  .who-card:hover {
+    border-color: var(--green-bright);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(26,46,26,0.08);
+  }
+
+  .who-emoji {
+    font-size: 40px;
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .who-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+  }
+
+  .who-desc {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.65;
+  }
+
+  /* ─── FINAL CTA ───────────────────────────────────────────── */
+  .section-final {
+    background: var(--green-deep);
+    padding: 120px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .section-final::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 100%, rgba(74,140,63,0.2), transparent),
+      radial-gradient(ellipse 50% 40% at 50% 0%, rgba(232,97,42,0.08), transparent);
+  }
+
+  .final-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .final-price-area {
+    margin: 48px 0;
+  }
+
+  .price-from {
+    font-size: 16px;
+    color: rgba(245,240,232,0.45);
+    text-decoration: line-through;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .price-main {
+    font-family: 'Fraunces', serif;
+    font-size: 80px;
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1;
+    display: block;
+  }
+
+  .price-main sup {
+    font-size: 32px;
+    vertical-align: super;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .price-label {
+    font-size: 15px;
+    color: rgba(245,240,232,0.55);
+    margin-top: 8px;
+    display: block;
+  }
+
+  .final-features {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    margin: 40px 0;
+  }
+
+  .final-feat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    color: rgba(245,240,232,0.75);
+  }
+
+  .final-feat::before {
+    content: '✓';
+    color: var(--green-sage);
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  .section-final .section-tag { color: var(--green-sage); }
+  .section-final .section-title { color: var(--cream); }
+  .section-final .section-body { color: rgba(245,240,232,0.65); max-width: 520px; margin: 0 auto; margin-top: 16px; }
+
+  /* ─── FOOTER ─────────────────────────────────────────────── */
+  footer {
+    background: #0f1a0f;
+    padding: 40px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-brand {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--green-sage);
+  }
+
+  .footer-disc {
+    font-size: 12px;
+    color: rgba(245,240,232,0.3);
+    max-width: 500px;
+    line-height: 1.6;
+  }
+
+  /* ─── STICKY CTA BAR ─────────────────────────────────────── */
+  .sticky-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--green-deep);
+    border-top: 1px solid rgba(74,140,63,0.2);
+    padding: 16px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 100;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+    backdrop-filter: blur(10px);
+  }
+
+  .sticky-bar.visible { transform: translateY(0); }
+
+  .sticky-text {
+    color: var(--cream);
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .sticky-text span {
+    color: var(--green-light);
+    font-weight: 700;
+  }
+
+  /* ─── ANIMATIONS ─────────────────────────────────────────── */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(24px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE ─────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-right { display: none; }
+    .hero-left { padding: 80px 32px 60px; }
+    .section-problem, .section-get { padding: 60px 32px; }
+    .section-problem { grid-template-columns: 1fr; }
+    .reviews-grid, .who-grid { grid-template-columns: 1fr; }
+    .recipes-scroll { grid-template-columns: repeat(3, 1fr); }
+    .trust-bar, .section-bonus, .section-recipes, .section-proof,
+    .section-compare, .section-cta-mid, .section-who, .section-final, footer {
+      padding-left: 32px; padding-right: 32px;
+    }
+    .hero-stats { gap: 20px; }
+    .chapters-grid { grid-template-columns: 1fr 1fr; }
+    .bonus-grid { grid-template-columns: 1fr 1fr; }
+    .sticky-bar { padding: 14px 20px; }
+    .sticky-text { font-size: 13px; }
+    .btn-primary { font-size: 15px; padding: 16px 28px; }
+  }
+
+  @media (max-width: 600px) {
+    .chapters-grid, .bonus-grid, .recipes-scroll { grid-template-columns: 1fr; }
+    .compare-table { font-size: 12px; }
+    .compare-table th, .compare-table td { padding: 12px 16px; }
+    .price-main { font-size: 56px; }
+    .hero-stats .stat-num { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── HERO ───────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-texture"></div>
+
+  <div class="hero-left">
+    <div class="hero-badge">Novo Guia Completo</div>
+
+    <h1 class="hero-title">
+      Sistemas<br>
+      <span>Estratégicos</span>
+      de Meal-Prep
+    </h1>
+
+    <p class="hero-subtitle">
+      O método completo para quem vive no mundo real: prepare suas refeições da semana em até 2h, economize até R$&nbsp;500 por mês e pare de depender do delivery.
+    </p>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">10</span>
+        <span class="stat-label">Capítulos</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">10</span>
+        <span class="stat-label">Receitas</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">30%</span>
+        <span class="stat-label">Menos gasto</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">90min</span>
+        <span class="stat-label">Por semana</span>
+      </div>
+    </div>
+
+    <div class="hero-cta">
+      <a href="#comprar" class="btn-primary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        Quero o Ebook Agora
+      </a>
+      <p class="hero-guarantee">Acesso imediato · Download em PDF</p>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="book-wrapper">
+      <div class="book-floating-badge">Mais<br>Vendido<br>🔥</div>
+      <div class="book-card">
+        <div class="book-shimmer"></div>
+        <div class="book-inner">
+          <div class="book-emojis">🥦🍳🥗</div>
+          <div class="book-title-small">
+            Sistemas<br>
+            <em>Estratégicos</em><br>
+            de Meal-Prep
+          </div>
+          <div class="book-subtitle-small">
+            Guia Definitivo para<br>
+            Otimização de Rotina<br>
+            e Alimentação Saudável
+          </div>
+          <div class="book-tags">
+            <span class="book-tag">10 Capítulos</span>
+            <span class="book-tag">10 Receitas</span>
+            <span class="book-tag">Checklists</span>
+            <span class="book-tag">Tabelas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TRUST BAR ─────────────────────────────────────────── -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="trust-icon">⚡</span> Acesso imediato após compra</div>
+  <div class="trust-item"><span class="trust-icon">📱</span> Leia no celular, tablet ou PC</div>
+  <div class="trust-item"><span class="trust-icon">🔁</span> Conteúdo atualizado</div>
+  <div class="trust-item"><span class="trust-icon">🌿</span> Adaptado ao paladar brasileiro</div>
+</div>
+
+<!-- ─── PROBLEM SECTION ───────────────────────────────────── -->
+<div style="background: var(--cream);">
+<section class="section-problem reveal">
+  <div>
+    <span class="section-tag">Por que o problema existe</span>
+    <h2 class="section-title">Você quer comer bem.<br>Mas a semana <em>não deixa.</em></h2>
+    <p class="section-body">Não é falta de vontade. É falta de estrutura. O maior inimigo da boa alimentação é chegar em casa cansado sem nenhuma opção pronta — e aí o delivery vence novamente.</p>
+
+    <ul class="pain-list">
+      <li><span class="pain-icon">😩</span> Chegar em casa com fome e não ter nada pronto</li>
+      <li><span class="pain-icon">💸</span> Gastar mais de R$&nbsp;1.000/mês com delivery e salgadinho</li>
+      <li><span class="pain-icon">🌀</span> Decidir o que comer 5–7 vezes por dia (fadiga de decisão)</li>
+      <li><span class="pain-icon">🗑️</span> Comprar alimentos frescos que encalham e jogá-los fora</li>
+      <li><span class="pain-icon">😕</span> Tentar dietas que duram 3 semanas e desmoronam</li>
+    </ul>
+  </div>
+
+  <div>
+    <div class="solution-card">
+      <p>
+        "Quando você abre a geladeira e já encontra um café da manhã montado e um almoço preparado, a decisão de comer bem deixa de ser um <strong>esforço</strong> e vira o caminho de <strong>menor resistência</strong>."
+      </p>
+      <div class="attribution">— Sistemas Estratégicos de Meal-Prep, Introdução</div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ─── WHAT YOU GET ───────────────────────────────────────── -->
+<section class="section-get">
+  <div class="section-get-inner">
+    <div class="section-header reveal">
+      <span class="section-tag">O que está dentro</span>
+      <h2 class="section-title">10 capítulos que constroem<br>um sistema <em>completo</em></h2>
+    </div>
+
+    <div class="chapters-grid">
+      <div class="chapter-card reveal">
+        <span class="chapter-emoji">🧱</span>
+        <div class="chapter-num">Capítulo 1</div>
+        <div class="chapter-title">Fundamentos do Meal Prep</div>
+        <div class="chapter-desc">O que é, de onde veio, por que funciona — com dados científicos e mitos desmontados.</div>
+      </div>
+      <div class="chapter-card reveal">
+        <span class="chapter-emoji">🧠</span>
+        <div class="chapter-num">Capítulo 2</div>
+        <div class="chapter-title">Mentalidade e Planejamento</div>
+        <div class="chapter-desc">Os 4 modelos de preparo, o hábito antes da receita e como vencer a resistência inicial.</div>
+      </div>
+      <div class="chapter-card reveal">
+        <span class="chapter-emoji">🔍</span>
+        <div class="chapter-num">Capítulo 3</div>
+        <div class="chapter-title">Diagnóstico da Rotina</div>
+        <div class="chapter-desc">5 perfis de meal prep. Descubra o seu e monte um sistema que respeita sua realidade.</div>
+      </div>
+      <div class="chapter-card reveal">
+        <span class="chapter-emoji">🥗</span>
+        <div class="chapter-num">Capítulo 4</div>
+        <div class="chapter-title">Nutrição Estratégica</div>
+        <div class="chapter-desc">O Método do Prato Sem Balança: monte refeições completas e equilibradas sem enlouquecer.</div>
+      </div>
+      <div class="chapter-card reveal">
+        <span class="chapter-emoji">🍳</span>
+        <div class="chapter-num">Capítulo 5</div>
+        <div class="chapter-title">Batch Cooking e Eficiência</div>
+        <div class="chapter-desc">A sequência estratégica de preparo que reduz 10h de cozinha a 90 minutos semanais.</div>
+      </div>
+      <div class="chapter-card reveal">
+        <span class="chapter-emoji">🧊</span>
+        <div class="chapter-num">Capítulo 6</div>
+        <div class="chapter-title">Armazenamento Inteligente</div>
+        <div class="chapter-desc">A ciência de conservar texturas, sabores e nutrientes. Sistema de rotulagem e método FIFO.</div>
+      </div>
+      <div class="chapter-card reveal">
+        <span class="chapter-emoji">📋</span>
+        <div class="chapter-num">Capítulo 7</div>
+        <div class="chapter-title">10 Receitas Práticas</div>
+        <div class="chapter-desc">Preparações escaláveis, versáteis e saborosas mesmo frias — criadas para o paladar brasileiro.</div>
+      </div>
+      <div class="chapter-card reveal">
+        <span class="chapter-emoji">🛒</span>
+        <div class="chapter-num">Capítulo 8</div>
+        <div class="chapter-title">Gestão de Compras</div>
+        <div class="chapter-desc">Lista inteligente em 4 categorias, sazonalidade e 5 estratégias para desperdício zero.</div>
+      </div>
+      <div class="chapter-card reveal">
+        <span class="chapter-emoji">🌱</span>
+        <div class="chapter-num">Capítulo 9</div>
+        <div class="chapter-title">Adaptações para Todos</div>
+        <div class="chapter-desc">Vegetariano, vegano, sem glúten, atleta. Nenhum perfil fica de fora do sistema.</div>
+      </div>
+      <div class="chapter-card reveal">
+        <span class="chapter-emoji">🔄</span>
+        <div class="chapter-num">Capítulo 10</div>
+        <div class="chapter-title">Manutenção do Hábito</div>
+        <div class="chapter-desc">Como superar o plateau da semana 4–8 e fazer o meal prep virar parte de quem você é.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BONUSES ─────────────────────────────────────────────── -->
+<section class="section-bonus">
+  <div class="section-bonus-inner">
+    <div class="section-header reveal">
+      <span class="section-tag">Incluído no guia</span>
+      <h2 class="section-title" style="color:var(--cream)">4 apêndices prontos<br>para <em style="color:var(--green-sage)">usar na prática</em></h2>
+    </div>
+
+    <div class="bonus-grid">
+      <div class="bonus-card reveal">
+        <span class="bonus-emoji">📖</span>
+        <div class="bonus-title">Glossário Completo</div>
+        <div class="bonus-desc">Todos os termos do meal prep explicados de forma clara: batch cooking, FIFO, índice glicêmico, macros e muito mais.</div>
+      </div>
+      <div class="bonus-card reveal">
+        <span class="bonus-emoji">🗓️</span>
+        <div class="bonus-title">Mapa de Refeições Semanal</div>
+        <div class="bonus-desc">Template pronto para planejar café, almoço, lanche e jantar de segunda a sexta. Preencha e cole na geladeira.</div>
+      </div>
+      <div class="bonus-card reveal">
+        <span class="bonus-emoji">🌡️</span>
+        <div class="bonus-title">Tabela de Conservação</div>
+        <div class="bonus-desc">Tempo exato de validade na geladeira e no freezer para mais de 25 alimentos. Nunca mais jogue fora por dúvida.</div>
+      </div>
+      <div class="bonus-card reveal">
+        <span class="bonus-emoji">✅</span>
+        <div class="bonus-title">Checklist de Equipamentos</div>
+        <div class="bonus-desc">Os essenciais, recomendados e opcionais. Saiba exatamente o que comprar para montar sua cozinha de meal prep.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── RECIPES PREVIEW ────────────────────────────────────── -->
+<section class="section-recipes">
+  <div class="section-recipes-inner">
+    <div class="section-header reveal">
+      <span class="section-tag">10 Receitas incluídas</span>
+      <h2 class="section-title">Da proteína base ao café<br>da manhã <em>automático</em></h2>
+    </div>
+
+    <div class="recipes-scroll reveal">
+      <div class="recipe-pill">
+        <span class="recipe-emoji-big">🍗</span>
+        <span class="recipe-name">Frango Assado Temperado</span>
+        <span class="recipe-time">35 min · 5 porções</span>
+      </div>
+      <div class="recipe-pill">
+        <span class="recipe-emoji-big">🍚</span>
+        <span class="recipe-name">Arroz Integral com Ervas</span>
+        <span class="recipe-time">40 min · 6 porções</span>
+      </div>
+      <div class="recipe-pill">
+        <span class="recipe-emoji-big">🫘</span>
+        <span class="recipe-name">Grão-de-Bico Crocante</span>
+        <span class="recipe-time">25 min · 4 porções</span>
+      </div>
+      <div class="recipe-pill">
+        <span class="recipe-emoji-big">🍠</span>
+        <span class="recipe-name">Batata-Doce com Canela</span>
+        <span class="recipe-time">30 min · 4 porções</span>
+      </div>
+      <div class="recipe-pill">
+        <span class="recipe-emoji-big">🥣</span>
+        <span class="recipe-name">Overnight Oats</span>
+        <span class="recipe-time">5 min · 5 potes</span>
+      </div>
+      <div class="recipe-pill">
+        <span class="recipe-emoji-big">🥣</span>
+        <span class="recipe-name">Sopa de Legumes</span>
+        <span class="recipe-time">35 min · 5 porções</span>
+      </div>
+      <div class="recipe-pill">
+        <span class="recipe-emoji-big">🌯</span>
+        <span class="recipe-name">Wrap de Frango</span>
+        <span class="recipe-time">10 min · na hora</span>
+      </div>
+      <div class="recipe-pill">
+        <span class="recipe-emoji-big">🫙</span>
+        <span class="recipe-name">Homus Caseiro</span>
+        <span class="recipe-time">10 min · 8 porções</span>
+      </div>
+      <div class="recipe-pill">
+        <span class="recipe-emoji-big">🥚</span>
+        <span class="recipe-name">Omelete Proteica Muffin</span>
+        <span class="recipe-time">20 min · 12 un</span>
+      </div>
+      <div class="recipe-pill">
+        <span class="recipe-emoji-big">🥗</span>
+        <span class="recipe-name">Salada de Lentilha</span>
+        <span class="recipe-time">25 min · 4 porções</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA MIDDLE ─────────────────────────────────────────── -->
+<section class="section-cta-mid">
+  <div class="cta-mid-inner">
+    <h2 class="cta-mid-title">Em 90 minutos, sua semana<br>está organizada.</h2>
+    <p class="cta-mid-sub">Pare de decidir o que comer 5x por dia. Pare de pedir delivery por falta de opção. O sistema está aqui — é só aplicar.</p>
+    <a href="#comprar" class="btn-white">
+      Quero Começar Agora →
+    </a>
+  </div>
+</section>
+
+<!-- ─── SOCIAL PROOF ────────────────────────────────────────── -->
+<section class="section-proof">
+  <div class="section-proof-inner">
+    <div class="section-header reveal">
+      <span class="section-tag">Quem já aplicou</span>
+      <h2 class="section-title">Resultados de quem saiu<br>do delivery e <em>não voltou</em></h2>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <span class="result-badge">💸 Economizou R$ 400/mês</span>
+        <span class="stars">★★★★★</span>
+        <p class="review-text">"Eu era completamente dependente de delivery. Depois que montei meu primeiro mapa de refeições, minha relação com comida mudou de vez. Em 3 semanas o hábito já estava instalado."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">👩</div>
+          <div>
+            <span class="reviewer-name">Camila R.</span>
+            <span class="reviewer-role">Designer, São Paulo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card featured reveal">
+        <span class="result-badge">⚡ Energia o dia todo</span>
+        <span class="stars">★★★★★</span>
+        <p class="review-text">"O capítulo de nutrição estratégica abriu minha cabeça. Nunca precisei contar caloria — só seguir o método do prato. Emagreci 6kg em 2 meses sem dieta alguma."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">👨</div>
+          <div>
+            <span class="reviewer-name">Lucas M.</span>
+            <span class="reviewer-role">Analista, Curitiba</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card reveal">
+        <span class="result-badge">👨‍👩‍👧 Família toda bem</span>
+        <span class="stars">★★★★★</span>
+        <p class="review-text">"Com duas crianças e trabalho em tempo integral, eu achava impossível manter uma alimentação de qualidade. O sistema me deu estrutura. Agora faço em 2h o que antes levava a semana inteira."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">👩</div>
+          <div>
+            <span class="reviewer-name">Fernanda T.</span>
+            <span class="reviewer-role">Professora, BH</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card reveal">
+        <span class="result-badge">🏋️ Performance no treino</span>
+        <span class="stars">★★★★★</span>
+        <p class="review-text">"Como atleta amador, sempre soube que a nutrição é 70% do resultado. Mas nunca tive um sistema. Esse guia me deu o que faltava: consistência. Minha performance nos treinos melhorou visivelmente."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">🧑</div>
+          <div>
+            <span class="reviewer-name">Rafael S.</span>
+            <span class="reviewer-role">Engenheiro e atleta, RJ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card reveal">
+        <span class="result-badge">🌱 Vegana, sem falta de nada</span>
+        <span class="stars">★★★★★</span>
+        <p class="review-text">"Finalmente um guia que não me ignora como vegana! A tabela de substituições e as receitas à base de plantas são práticas, gostosas e completas nutricionalmente. Recomendo demais."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">👩</div>
+          <div>
+            <span class="reviewer-name">Beatriz N.</span>
+            <span class="reviewer-role">Nutricionista, Floripa</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card reveal">
+        <span class="result-badge">🎓 Estudante sem $$$ sobrando</span>
+        <span class="stars">★★★★★</span>
+        <p class="review-text">"Sou universitário e vivia de miojo e fast food. Com o guia aprendi que comer bem com pouco dinheiro é totalmente possível — só precisa de método. Gastava R$ 900/mês em comida. Agora gasto R$ 480."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">🧑</div>
+          <div>
+            <span class="reviewer-name">Matheus C.</span>
+            <span class="reviewer-role">Estudante de Engenharia, SP</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── COMPARISON ─────────────────────────────────────────── -->
+<section class="section-compare">
+  <div class="section-compare-inner reveal">
+    <span class="section-tag">A diferença na prática</span>
+    <h2 class="section-title">Sua semana <em>antes</em> e depois<br>do sistema</h2>
+
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Situação</th>
+          <th>❌ Sem Meal Prep</th>
+          <th>✅ Com Meal Prep</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Tempo gasto com alimentação/semana</td>
+          <td class="col-sem">7–10 horas</td>
+          <td class="col-com">3–4 horas</td>
+        </tr>
+        <tr>
+          <td>Custo médio mensal com comida</td>
+          <td class="col-sem">R$ 800–1.200</td>
+          <td class="col-com">R$ 500–700</td>
+        </tr>
+        <tr>
+          <td>Decisões alimentares por dia</td>
+          <td class="col-sem">5–7 decisões</td>
+          <td class="col-com">1–2 decisões</td>
+        </tr>
+        <tr>
+          <td>Frequência de pedidos de delivery</td>
+          <td class="col-sem">4–5x por semana</td>
+          <td class="col-com">0–1x por semana</td>
+        </tr>
+        <tr>
+          <td>Desperdício de alimentos</td>
+          <td class="col-sem">Alto (≈R$130/mês)</td>
+          <td class="col-com">Praticamente zero</td>
+        </tr>
+        <tr>
+          <td>Qualidade nutricional</td>
+          <td class="col-sem">Variável, imprevisível</td>
+          <td class="col-com">Consistente e equilibrada</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ─── FOR WHO ─────────────────────────────────────────────── -->
+<section class="section-who">
+  <div class="section-who-inner">
+    <div class="section-header reveal">
+      <span class="section-tag">Para quem é este guia</span>
+      <h2 class="section-title">Para quem vive no<br><em>mundo real</em></h2>
+    </div>
+
+    <div class="who-grid">
+      <div class="who-card reveal">
+        <span class="who-emoji">👩‍💼</span>
+        <div class="who-title">A mãe ou pai que trabalha fora</div>
+        <div class="who-desc">Que quer manter uma alimentação de qualidade para a família sem viver na cozinha e sem depender de fast food durante a semana.</div>
+      </div>
+      <div class="who-card reveal">
+        <span class="who-emoji">🎓</span>
+        <div class="who-title">O universitário sem tempo e grana</div>
+        <div class="who-desc">Que quer parar de gastar uma fortuna em lanches e fast food, comer melhor e ainda economizar o suficiente para outras coisas.</div>
+      </div>
+      <div class="who-card reveal">
+        <span class="who-emoji">💻</span>
+        <div class="who-title">O profissional ocupado</div>
+        <div class="who-desc">Que sabe que precisa de mais energia e foco, mas não tem horas para cozinhar todo dia e não quer viver de delivery e ultraprocessados.</div>
+      </div>
+      <div class="who-card reveal">
+        <span class="who-emoji">🏃</span>
+        <div class="who-title">O atleta amador</div>
+        <div class="who-desc">Que treina 4–6x por semana e sabe que a nutrição é tão importante quanto o treino — mas nunca teve um sistema de preparo consistente.</div>
+      </div>
+      <div class="who-card reveal">
+        <span class="who-emoji">🌿</span>
+        <div class="who-title">Quem tem restrições alimentares</div>
+        <div class="who-desc">Vegetarianos, veganos, celíacos e pessoas com intolerâncias — que precisam ainda mais de planejamento para não comer mal por falta de opção.</div>
+      </div>
+      <div class="who-card reveal">
+        <span class="who-emoji">🙋</span>
+        <div class="who-title">Quem já tentou e desistiu</div>
+        <div class="who-desc">Que tentou "comer melhor" diversas vezes e descobriu que a maior inimiga da boa alimentação não é a vontade — é a falta de estrutura e método.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FINAL CTA ───────────────────────────────────────────── -->
+<section class="section-final" id="comprar">
+  <div class="final-inner">
+    <span class="section-tag reveal">Oferta especial de lançamento</span>
+    <h2 class="section-title reveal" style="color: var(--cream); font-size: clamp(36px, 5vw, 64px);">
+      Comece sua semana<br><em style="color: var(--green-sage);">organizada</em> ainda hoje
+    </h2>
+    <p class="section-body reveal">10 capítulos, 10 receitas, 4 apêndices prontos para usar. Tudo o que você precisa para montar um sistema de alimentação que realmente funciona na sua rotina.</p>
+
+    <div class="final-price-area reveal">
+      <span class="price-from">De R$ 97,00</span>
+      <span class="price-main"><sup>R$</sup>47</span>
+      <span class="price-label">Pagamento único · Acesso vitalício</span>
+    </div>
+
+    <div class="final-features reveal">
+      <span class="final-feat">10 capítulos completos</span>
+      <span class="final-feat">10 receitas práticas</span>
+      <span class="final-feat">Tabelas e checklists prontos</span>
+      <span class="final-feat">Mapa de refeições semanal</span>
+      <span class="final-feat">Acesso imediato em PDF</span>
+      <span class="final-feat">Adaptado ao Brasil</span>
+    </div>
+
+    <div class="reveal">
+      <a href="#" class="btn-primary" style="font-size: 18px; padding: 20px 48px; box-shadow: 0 12px 40px rgba(232,97,42,0.45);">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        Quero o Guia Completo por R$ 47
+      </a>
+      <p style="color: rgba(245,240,232,0.4); font-size: 13px; margin-top: 16px;">🔒 Compra segura · Download imediato · Garantia de 7 dias</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-brand">🥦 Sistemas de Meal-Prep</div>
+  <p class="footer-disc">Este guia foi desenvolvido como material prático e informativo sobre organização alimentar e preparo de refeições. Para necessidades nutricionais específicas, condições de saúde ou objetivos avançados, consulte sempre um profissional de nutrição registrado.</p>
+</footer>
+
+<!-- ─── STICKY BAR ─────────────────────────────────────────── -->
+<div class="sticky-bar" id="stickyBar">
+  <span class="sticky-text">🔥 Oferta de lançamento: <span>R$ 47 (era R$ 97)</span></span>
+  <a href="#comprar" class="btn-primary" style="padding: 12px 28px; font-size: 15px;">
+    Garantir agora →
+  </a>
+</div>
+
+<script>
+  // Intersection Observer for reveal animations
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('revealed');
+        }, 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Sticky bar
+  const stickyBar = document.getElementById('stickyBar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 600) {
+      stickyBar.classList.add('visible');
+    } else {
+      stickyBar.classList.remove('visible');
+    }
+  });
+
+  // Stagger chapter cards
+  document.querySelectorAll('.chapter-card, .bonus-card, .who-card').forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 4) * 0.07}s`;
+  });
+</script>
+
+</body>
+</html>
